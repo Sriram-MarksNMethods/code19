@@ -1,26 +1,61 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Brand colours, kept from the Linq landing page this copy started from.
+  Tailwind turns each "--color-*" into utilities, e.g. bg-night, text-rose, border-sand.
+*/
+@theme {
+  --color-night: #003141; /* deep teal: dark sections, main text on light */
+  --color-night-deep: #00222e; /* darker teal: footer */
+  --color-rose: #be9288; /* dusty rose: primary buttons, accents on dark */
+  --color-rose-deep: #8c5f55; /* darker rose: accents on light backgrounds */
+  --color-sand: #f4ebe4; /* page background */
+  --color-pearl: #e5ddd6; /* alternate light background */
+  --color-ink: #2f201b; /* body text on light */
+
+  /* Page width for every section (class "max-w-page"): 80rem on laptops, and 88% of the
+     screen on wide screens so the content doesn't look small in the middle */
+  --container-page: max(80rem, 88vw);
+
+  /* Font variables are created in layout.tsx with next/font */
+  --font-display: var(--font-losta-masta), Georgia, serif;
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*
+  Hover only on the tablet/desktop layout. Below 768px wide (the mobile layout), "hover:"
+  styles never show, even in a narrow desktop window with a mouse. Instead, on every
+  screen size, each "hover:" style also shows while the element is being pressed
+  (":active"), so a tap gives the same colour change as hovering on a laptop.
+  Write "hover:" as usual; this covers both automatically.
+*/
+@custom-variant hover {
+  @media (hover: hover) and (width >= 48rem) {
+    &:hover {
+      @slot;
+    }
+  }
+  &:active {
+    @slot;
   }
 }
 
+html {
+  /* Keeps section headings visible below the sticky header when using #links.
+     (Smooth scrolling itself comes from Lenis, see SmoothScroll.tsx) */
+  scroll-padding-top: 5rem;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-sand);
+  color: var(--color-ink);
+}
+
+/*
+  Wide screens: grow everything smoothly with the screen width. Tailwind sizes are in rem,
+  so the root font size scales text, spacing and max widths together.
+  16px up to 1440px wide, about 19px at 1920px, about 23.5px at 2560px (never more than 24px).
+*/
+html {
+  font-size: clamp(100%, 0.4rem + 0.667vw, 150%);
 }

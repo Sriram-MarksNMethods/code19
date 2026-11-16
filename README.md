@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Linq by Raghava: Landing Page
 
-## Getting Started
+A single-page landing site for [Linq by Raghava](https://linqbyraghava.world/), built with
+Next.js (App Router), TypeScript and Tailwind CSS v4.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+  app/
+    layout.tsx          fonts + page title/description (SEO)
+    page.tsx            the page: lists every section in order
+    globals.css         brand colours and fonts (Tailwind @theme)
+    api/lead/route.ts   receives the enquiry form
+  components/
+    Header.tsx          top navigation (+ mobile menu)
+    MobileActionBar.tsx Call / WhatsApp / Site Visit bar on phones
+    Reveal.tsx          fade-up animation used by every section
+    sections/           one file per section of the page
+  data/
+    contact.ts          phone, email, RERA, HMDA, addresses (edit once, used everywhere)
+  fonts/                Losta Masta brand font
+public/
+  images/               renders from the Linq website
+  floor-plans/          tower floor plates from the official brochure
+  linq-by-raghava-brochure.pdf
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Each section file keeps its own content (text, lists, images) at the top of the file, so to
+change a section you only need to open that one file.
 
-## Learn More
+## Colours
 
-To learn more about Next.js, take a look at the following resources:
+Defined in `src/app/globals.css` and used as Tailwind classes:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Name         | Hex       | Example class      |
+| ------------ | --------- | ------------------ |
+| night        | `#003141` | `bg-night`         |
+| night-deep   | `#00222e` | `bg-night-deep`    |
+| rose         | `#be9288` | `bg-rose`          |
+| rose-deep    | `#8c5f55` | `text-rose-deep`   |
+| sand         | `#f4ebe4` | `bg-sand`          |
+| pearl        | `#e5ddd6` | `bg-pearl`         |
+| ink          | `#2f201b` | `text-ink`         |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Icons
 
-## Deploy on Vercel
+[Phosphor Icons](https://phosphoricons.com/). In server components import from
+`@phosphor-icons/react/ssr`; in files that start with `"use client"` import from
+`@phosphor-icons/react`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Before going live
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [ ] Add the **HMDA approval number** in `src/data/contact.ts` (not found in the website or brochure).
+- [ ] Connect `src/app/api/lead/route.ts` to the sales team (EmailJS, Pabbly webhook or CRM). Right now it only logs leads.
+- [ ] Add Google Tag Manager / analytics if needed.
