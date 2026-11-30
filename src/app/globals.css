@@ -12,6 +12,7 @@
   --color-sand: #f4ebe4; /* page background */
   --color-pearl: #e5ddd6; /* alternate light background */
   --color-ink: #2f201b; /* body text on light */
+  --color-blush: #f6dee8; /* hero cloud pink (matches the tinted hero clouds) */
 
   /* Page width for every section (class "max-w-page"): 80rem on laptops, and 88% of the
      screen on wide screens so the content doesn't look small in the middle */
@@ -20,6 +21,7 @@
   /* Font variables are created in layout.tsx with next/font */
   --font-display: var(--font-losta-masta), Georgia, serif;
   --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-badge: var(--font-libre-caslon), "Times New Roman", serif; /* EOI badge */
 }
 
 /*

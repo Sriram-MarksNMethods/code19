@@ -8,10 +8,7 @@ import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import HighlightsTower from "@/components/sections/HighlightsTower";
 import AmenitiesDayNight from "@/components/sections/AmenitiesDayNight";
 import GalleryMosaic from "@/components/sections/GalleryMosaic";
-import FloorPlansUnits from "@/components/sections/FloorPlansUnits";
 import LocationAdvantages from "@/components/sections/LocationAdvantages";
-import InvestmentPinned from "@/components/sections/InvestmentPinned";
-import LeadFormLightsOn from "@/components/sections/LeadFormLightsOn";
 import FooterTidy from "@/components/sections/FooterTidy";
 import BrochureButton from "@/components/BrochureButton";
 
@@ -27,10 +24,10 @@ export default function Home() {
           <HighlightsTower />
           <AmenitiesDayNight />
           <GalleryMosaic />
-          <FloorPlansUnits />
+          {/* FloorPlansUnits removed on request; file kept */}
           <LocationAdvantages />
-          <InvestmentPinned />
-          <LeadFormLightsOn />
+          {/* InvestmentPinned ("A front-row address to West Hyderabad's growth") removed on request; file kept */}
+          {/* LeadFormLightsOn (contact section) removed on request; file kept. Enquiries go through the pop-up */}
         </div>
       </main>
       <FooterTidy />

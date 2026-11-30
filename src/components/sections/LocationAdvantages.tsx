@@ -18,12 +18,12 @@ import { MAPS_LINK } from "@/data/contact";
   Location: drive-time rings.
 
   How it works:
-  - 19 sits in the middle of rings at 5, 10 and 20 minutes. Every place is a dot, placed
-    as far from the middle as its drive time (30 seconds = right next to 19, 20 minutes =
+  - The site sits in the middle of rings at 5, 10 and 20 minutes. Every place is a dot, placed
+    as far from the middle as its drive time (30 seconds = right next to the site, 20 minutes =
     the outer ring).
   - Each of the six categories has its own slice of the circle (60 degrees each). Positions
     around the circle are only for layout, not compass directions.
-  - Picking a category lights up its slice: lines draw out from 19 to its places, and their
+  - Picking a category lights up its slice: lines draw out from the site to its places, and their
     names and times show. The other places stay as faint dots.
   - The chosen category's places are also listed as text next to the rings. On phones the
     names on the rings are hidden (they would be too small to read) and the list does that job.
@@ -36,7 +36,7 @@ import { MAPS_LINK } from "@/data/contact";
 
 const AUTO_SECONDS = 2;
 
-// Drive times: PLACEHOLDER, carried over from the Linq page (also in Neopolis); confirm for 19
+// Drive times: PLACEHOLDER, carried over from the Linq page (also in Neopolis); confirm for this project
 const categories = [
   {
     icon: Path,
@@ -97,12 +97,13 @@ const categories = [
   },
 ];
 
-// Google Maps embed of the Globus Developers office in Puppalguda (no API key needed)
+// Google Maps embed (no API key needed). PLACEHOLDER: a random point in Neopolis, Kokapet,
+// not the real site. Replace with the project's pin when the client shares it.
 const MAP_URL =
-  "https://www.google.com/maps?q=Globus+Developers+Puppalguda+Hyderabad&output=embed";
+  "https://www.google.com/maps?q=17.3958,78.3292&z=15&output=embed";
 
 // ---------- Ring geometry (SVG units: the drawing is 200 x 200, centred on 0,0) ----------
-const CENTRE_RADIUS = 15; // the 19 circle in the middle
+const CENTRE_RADIUS = 15; // the dot in the middle (the site)
 const OUTER_RADIUS = 88; // the 20-minute ring
 const MAX_MINUTES = 20;
 
@@ -177,9 +178,6 @@ export default function LocationAdvantages() {
               <h2 className="font-display text-3xl leading-tight text-night md:text-5xl max-sm:text-[min(1.875rem,calc((100vw-2rem)/18.4))] max-md:whitespace-nowrap">
                 WELL CONNECTED TO WHAT'S NEXT
               </h2>
-              <p className="mt-5 max-w-[60ch] leading-relaxed text-ink/80">
-                With Neopolis around the corner and the Financial District just minutes away, 19 puts key business hubs, schools, healthcare and leisure destinations within easy reach. It's a location that keeps your day moving without keeping you far from home.
-              </p>
             </Reveal>
 
             {/* Phones: two equal buttons per row, centred, each label on one line */}
@@ -260,7 +258,7 @@ export default function LocationAdvantages() {
               onMouseEnter={() => setPausedByMouse(true)}
               onMouseLeave={() => setPausedByMouse(false)}
               role="img"
-              aria-label={`Drive times from 19: ${category.places
+              aria-label={`Drive times from the site: ${category.places
                 .map(([place, time]) => `${place} ${time}`)
                 .join(", ")}`}
             >
@@ -295,7 +293,7 @@ export default function LocationAdvantages() {
                 </g>
               ))}
 
-              {/* Lines from 19 to the chosen category's places (they draw out) */}
+              {/* Lines from the site to the chosen category's places (they draw out) */}
               {dots
                 .filter((dot) => dot.category === active)
                 .map((dot) => (
@@ -352,23 +350,15 @@ export default function LocationAdvantages() {
                 );
               })}
 
-              {/* 19 in the middle */}
+              {/* Plain dot in the middle (project name label removed on request) */}
               <circle r={CENTRE_RADIUS} className="fill-night" />
-              <text
-                textAnchor="middle"
-                y={1.8}
-                fontSize={5.5}
-                className="fill-sand font-display"
-              >
-                19
-              </text>
 
               <text
                 y={97}
                 textAnchor="middle"
                 className="fill-night/45 text-[6px] sm:text-[3.2px]"
               >
-                Minutes by road from 19
+                Minutes by road from the site
               </text>
             </svg>
           </div>
@@ -379,7 +369,7 @@ export default function LocationAdvantages() {
         <Reveal className="mt-16 max-md:text-center">
           <iframe
             src={MAP_URL}
-            title="Map showing the Globus Developers office in Puppalguda, Hyderabad"
+            title="Map of the project location in Neopolis, Hyderabad"
             className="h-[360px] w-full border-0 md:h-[420px]"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
@@ -400,7 +390,7 @@ export default function LocationAdvantages() {
   );
 }
 
-// The shaded slice (a 60-degree wedge, from the 19 circle to the outer ring) for category k
+// The shaded slice (a 60-degree wedge, from the centre dot to the outer ring) for category k
 function slicePath(k: number) {
   const start = ((-90 + k * 60 - 30) * Math.PI) / 180;
   const end = ((-90 + k * 60 + 30) * Math.PI) / 180;

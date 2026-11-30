@@ -4,11 +4,11 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { useLenis } from "lenis/react";
-import { DownloadSimple, X } from "@phosphor-icons/react";
+import { ChatCircleText, X } from "@phosphor-icons/react";
 import ContactForm from "@/components/ContactForm";
 
 /*
-  Floating "Download brochure" button, bottom right, tablets and desktop only (on phones
+  Floating "Enquire now" button (was "Download brochure", changed on request), bottom right, tablets and desktop only (on phones
   the Call / WhatsApp bar has its own "Brochure" button that opens the same pop-up). It hides while the floor plans or the contact
   section's form are on screen: both have their own button for the same thing, and on phones
   it would cover them. Clicking it opens a pop-up with the same
@@ -51,6 +51,7 @@ export default function BrochureButton() {
       }
       setHidden(visible.size > 0);
     });
+    // Neither is on the page any more (both sections removed), so the button always shows
     for (const id of ["floor-plans", "enquire-form"]) {
       const element = document.getElementById(id);
       if (element) observer.observe(element);
@@ -97,8 +98,8 @@ export default function BrochureButton() {
           hidden ? "pointer-events-none translate-y-4 opacity-0" : ""
         }`}
       >
-        <DownloadSimple size={18} />
-        Download brochure
+        <ChatCircleText size={18} />
+        Enquire now
       </button>
 
       {inBrowser &&
@@ -139,13 +140,11 @@ export default function BrochureButton() {
                     id="brochure-popup-title"
                     className="pr-10 font-display text-3xl leading-tight md:text-5xl"
                   >
-                    Download the brochure
+                    Enquire Now
                   </h2>
-                  <p className="mt-2 mb-4 text-sm leading-relaxed text-sand/75 md:mt-3 md:mb-8 md:text-base">
-                    Share your details to get the brochure with the detailed
-                    floor plans of all four towers.
-                  </p>
-                  <ContactForm variant="popup" interest="Download brochure" />
+                  <div className="mt-5 md:mt-8">
+                    <ContactForm variant="popup" interest="General enquiry" />
+                  </div>
                 </motion.div>
               </motion.div>
             )}

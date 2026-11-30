@@ -30,7 +30,7 @@ import {
   With "reduce motion" turned on nothing is locked: all facts are shown, with no band.
 */
 
-// Facts from the CODE 19 panel of the Globus brochure (first one = bottom).
+// Facts from the client brochure (first one = bottom).
 // Descriptions are lorem ipsum placeholders.
 const facts = [
   { value: "4 Acres", text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit" },
@@ -48,27 +48,18 @@ const TOP = 14;
 const factTop = (index: number) =>
   BOTTOM - (index * (BOTTOM - TOP)) / (facts.length - 1);
 
-// The CODE 19 tower (transparent background). Its flat bottom fades into the page.
-// - Desktop ("cropped"): the box is tall and narrow and shows only the middle 30% of the
-//   render's width (the tower itself), with the facts placed against its edges.
-// - Phones and tablets: the box is as wide as the screen; the render is as tall as the box
-//   and centred on the tower (58% across the render), so the trees and road beside it carry
-//   on to the screen edges instead of being cut off.
+// The tower (transparent background, the same cut-out as the hero, from the client's EOI
+// creative). It fills the box height, centred; its bottom fades into the page.
+// "cropped" is kept so the desktop and phone boxes can still be told apart if needed.
 function Towers({ cropped = false }: { cropped?: boolean }) {
   return (
     <div className="absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_bottom,black_80%,transparent)]">
       <Image
-        src="/images/code19-tower.png"
-        alt="The 19 towers, 57 floors"
-        width={1043}
-        height={680}
-        sizes={cropped ? "80vw" : "(min-width: 768px) 120vw, 200vw"}
-        className={`absolute top-0 h-full w-auto max-w-none ${
-          cropped
-            ? "left-[-143%]"
-            : // min-w keeps the render past both screen edges on wide tablets (object-cover keeps its shape)
-              "left-1/2 min-w-[120%] -translate-x-[58%] object-cover object-top"
-        }`}
+        src="/images/hero-tower.webp"
+        alt="The tower, 57 floors"
+        fill
+        sizes={cropped ? "30vw" : "60vw"}
+        className="object-contain object-top"
       />
     </div>
   );
@@ -120,7 +111,7 @@ export default function HighlightsTower() {
           A NEW OUTLOOK ON HIGH-RISE LIVING
         </h2>
         <p className="mx-auto mt-5 max-w-[60ch] leading-relaxed text-ink/80">
-          At 19, lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
         </p>
       </div>
 
@@ -135,7 +126,7 @@ export default function HighlightsTower() {
             The tower box is tall and narrow (the tower only, see Towers); its height is capped by the
             screen height so it fits. The facts are positioned against its edges.
           */}
-          <div className="relative hidden aspect-[313/680] h-[min(80vh,52rem)] lg:block">
+          <div className="relative hidden aspect-[615/1473] h-[min(80vh,52rem)] lg:block">
             <Towers cropped />
             {band}
 

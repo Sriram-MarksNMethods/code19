@@ -16,7 +16,7 @@ import { zones } from "@/data/amenities";
   Amenities, from day to night.
 
   How it works:
-  - The zones go up the building in order: Club 19 and two placeholder zones (lorem ipsum).
+  - The zones go up the building in order: the clubhouse and two placeholder zones (lorem ipsum).
   - While you scroll through the section, its background colour moves from golden hour
     to sunset and finally night, when stars fade in.
   - Each zone is a card that is "sticky": it stops near the top of the screen and the next

@@ -3,9 +3,7 @@
 import { useId, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { PHONE_DISPLAY } from "@/data/contact";
 
 /*
   The enquiry form, used in the contact section (variant "section") and the brochure
@@ -18,7 +16,7 @@ import { PHONE_DISPLAY } from "@/data/contact";
     (see src/lib/unlock.ts)
   - `onSuccess` is called, if given
   - the visitor is taken to the /thank-you page, where they can download the brochure
-    (whatever they picked under "Purpose")
+    (the form has no "Purpose" field; `interest` is a fixed value sent with every lead)
 
   The animation, step by step:
   1. Sending: the fields dim and lock, the button shows a spinner and "Sending...", and a
@@ -44,8 +42,6 @@ function validate(name: string, phone: string, email: string): Errors {
   return errors;
 }
 
-const purposes = ["Site visit", "Download brochure", "General enquiry"];
-
 // Styles shared by the fields. The form sits on a dark (night) card: light hairline fields,
 // light text, rose accents.
 const labelClass =
@@ -56,7 +52,7 @@ const errorClass = "text-sm text-rose";
 
 export default function ContactForm({
   variant = "section",
-  interest = "Site visit",
+  interest = "General enquiry",
   onSuccess,
 }: {
   variant?: "popup" | "section";
@@ -77,7 +73,8 @@ export default function ContactForm({
       name: String(form.get("name") ?? ""),
       phone: String(form.get("phone") ?? ""),
       email: String(form.get("email") ?? ""),
-      interest: String(form.get("interest") ?? ""),
+      // No purpose field on the form any more (removed on request): every lead sends this fixed value
+      interest,
     };
 
     const foundErrors = validate(lead.name, lead.phone, lead.email);
@@ -205,34 +202,6 @@ export default function ContactForm({
             </p>
           )}
         </div>
-
-        {/* The purpose as tappable chips (radio buttons underneath). On phones the three
-            share one line: smaller text, and each chip stretches to fill the row */}
-        <div className="grid gap-2 md:gap-3">
-          <p className={labelClass} id={`${id}-interest`}>
-            Purpose
-          </p>
-          <div
-            role="radiogroup"
-            aria-labelledby={`${id}-interest`}
-            className="flex gap-1.5 md:flex-wrap md:gap-2"
-          >
-            {purposes.map((purpose) => (
-              <label key={purpose} className="flex-auto cursor-pointer md:flex-none">
-                <input
-                  type="radio"
-                  name="interest"
-                  value={purpose}
-                  defaultChecked={purpose === interest}
-                  className="peer sr-only"
-                />
-                <span className="block border border-sand/25 px-1.5 py-2 text-center text-xs whitespace-nowrap text-sand/80 transition-colors md:px-4 md:text-sm hover:border-sand/60 peer-checked:border-rose peer-checked:bg-rose peer-checked:text-night peer-focus-visible:ring-2 peer-focus-visible:ring-rose/60">
-                  {purpose}
-                </span>
-              </label>
-            ))}
-          </div>
-        </div>
       </fieldset>
 
       <button
@@ -286,13 +255,13 @@ export default function ContactForm({
 
       {status === "error" && (
         <p className={errorClass} role="alert">
-          Something went wrong. Please try again or call us on {PHONE_DISPLAY}.
+          Something went wrong. Please try again.
         </p>
       )}
 
       <p className="text-xs leading-relaxed text-sand/50">
-        By submitting, you agree to be contacted by Globus Developers about 19
-        by phone, SMS, WhatsApp or email.
+        By submitting, you agree to be contacted about this project by phone,
+        SMS, WhatsApp or email.
       </p>
 
       {/* Step 3: the curtain. Placed straight into <body> so it covers the header and pop-ups */}
@@ -307,19 +276,6 @@ export default function ContactForm({
             onAnimationComplete={() => router.push("/thank-you")}
             aria-hidden="true"
           >
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.1, duration: 0.5, ease: "easeOut" }}
-            >
-              <Image
-                src="/globus-logo-dark.svg"
-                alt=""
-                width={176}
-                height={60}
-                className="h-14 w-auto"
-              />
-            </motion.div>
           </motion.div>,
           document.body,
         )}

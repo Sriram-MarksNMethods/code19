@@ -22,7 +22,7 @@ export async function POST(request: Request) {
     );
   }
 
-  console.log("New 19 lead:", {
+  console.log("New lead:", {
     name,
     phone,
     email: lead?.email ?? "",

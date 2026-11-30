@@ -12,7 +12,7 @@ import { RERA_NUMBER } from "@/data/contact";
 
 export const investmentIntro = {
   title: "A FRONT-ROW ADDRESS TO WEST HYDERABAD'S GROWTH",
-  text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. 19 places you within Neopolis, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+  text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. It places you within Neopolis, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
 };
 
 export const benefits = [

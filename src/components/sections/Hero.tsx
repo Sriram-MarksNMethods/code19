@@ -2,7 +2,7 @@ import Image from "next/image";
 import HeroSkyScene from "@/components/HeroSkyScene";
 import Reveal from "@/components/Reveal";
 
-// Key facts shown in the strip under the hero (from the CODE 19 panel of the Globus brochure)
+// Key facts shown in the strip under the hero (from the client brochure)
 const highlights = [
   { value: "4", label: "Acres" },
   { value: "2", label: "Towers" },
@@ -23,7 +23,7 @@ export default function Hero() {
         (the smoke image again, flipped upside down).
         "relative z-10" keeps it painted on top of the pinned scene behind it.
       */}
-      <div className="relative z-10 bg-white">
+      <div className="relative z-10 bg-blush">
         <dl className="mx-auto grid max-w-page grid-cols-2 gap-x-4 gap-y-10 px-4 pt-4 text-center sm:grid-cols-3 sm:px-6 lg:grid-cols-5 lg:px-8">
           {highlights.map((item, index) => (
             <Reveal
@@ -43,7 +43,7 @@ export default function Hero() {
           className="relative h-[50vw] bg-sand md:h-[22vw]"
           aria-hidden="true"
         >
-          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,white_40%,transparent_90%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,var(--color-blush)_40%,transparent_90%)]" />
           <Image
             src="/images/hero-smoke-bed.webp"
             alt=""

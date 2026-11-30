@@ -10,7 +10,6 @@ import {
   useTransform,
 } from "motion/react";
 import ContactForm from "@/components/ContactForm";
-import { PHONE_DISPLAY, PHONE_LINK } from "@/data/contact";
 
 /*
   Contact section, option A: "lights come on".
@@ -53,12 +52,9 @@ export default function LeadFormLightsOn() {
         <p className="mb-4 text-sm uppercase tracking-[0.2em] text-rose">
           Enquire
         </p>
-        <h2 className="font-display text-3xl leading-tight md:text-5xl">
-          See 19 in person
-        </h2>
-        <p className="mx-auto mt-5 max-w-md leading-relaxed text-sand/80">
-          Share your details and our team will call you to plan a site visit,
-          share prices and walk you through the floor plans.
+        <p className="mx-auto max-w-md leading-relaxed text-sand/80">
+          Share your details and our team will call you to plan a site visit
+          and share prices.
         </p>
       </div>
 
@@ -93,15 +89,6 @@ export default function LeadFormLightsOn() {
         >
           <ContactForm variant="section" />
         </div>
-        <p className="mt-8 text-center text-sand/80">
-          Prefer to talk now?{" "}
-          <a
-            href={PHONE_LINK}
-            className="font-medium text-rose underline underline-offset-4 hover:text-sand"
-          >
-            {PHONE_DISPLAY}
-          </a>
-        </p>
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 // Amenities, one entry per zone, in order from low to high. Used by the amenities section.
 // Each zone has photos (the first one is the main photo) and its list of amenities.
-// PLACEHOLDER: free Unsplash stock photos and lorem ipsum until the 19 amenity plan arrives.
+// PLACEHOLDER: free Unsplash stock photos and lorem ipsum until the amenity plan arrives.
 // The brochure only gives: a G+7 clubhouse and 2,65,000+ sq. ft. of ultra-luxury amenities.
 
 export type AmenityZone = {
@@ -12,7 +12,7 @@ export type AmenityZone = {
 
 export const zones: AmenityZone[] = [
   {
-    name: "CLUB 19",
+    name: "THE CLUBHOUSE",
     text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     images: [
       { src: "/images/stock/grand-lobby.webp", alt: "Grand lobby with lounge seating" },

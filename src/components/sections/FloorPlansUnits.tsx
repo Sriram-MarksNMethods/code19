@@ -12,7 +12,7 @@ import { openBrochurePopup } from "@/components/BrochureButton";
 
   - Tower buttons switch between the two towers (A and B).
   - Each tower shows only a tiny, heavily blurred preview (public/floor-plans/tower-*-preview.webp;
-    PLACEHOLDER: blurred stock photos until the real 19 plans arrive).
+    PLACEHOLDER: blurred stock photos until the real plans arrive).
   - Hovering the plan (or focusing its button with the keyboard) shows a "Download floor plan"
     button that opens the brochure pop-up with the enquiry form (BrochureButton.tsx). On
     touch screens and on the mobile layout (no hover there), the button is always shown.

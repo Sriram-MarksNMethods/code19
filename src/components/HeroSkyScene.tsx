@@ -9,7 +9,6 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
-import { ArrowRight } from "@phosphor-icons/react";
 
 /*
   The opening scene, laid out and timed like the first section of findrealestate.com.
@@ -30,9 +29,8 @@ import { ArrowRight } from "@phosphor-icons/react";
 
   Cloud images supplied by the client: hero-cloud.webp (left and right) and hero-smoke-bed.webp (bottom).
 
-  Tower: the CODE 19 elevation cut out of the Globus brochure (public/images/code19-tower.png,
-  transparent sky). The render also shows trees and a road at its foot, so its left, right and
-  bottom edges fade out (mask) and the rising smoke hides its base.
+  Tower: cut-out from the client's EOI creative (public/images/hero-tower.webp,
+  transparent sky). Its bottom fades out (mask) and the rising smoke hides its base.
 */
 
 // All scroll movements use the same curve: fast at first, then slowing down
@@ -43,39 +41,39 @@ const easeOut = (p: number) => 1 - Math.pow(1 - p, 1.7);
 // width to centre the tower on screen. It starts with the tower's top a little above 60% of
 // the screen height; "--rise" is how far it rises while you scroll.
 const towerPlacement =
-  "absolute top-[58vh] left-1/2 aspect-[1043/680] h-[78vh] -translate-x-[58%] [--rise:24vh] lg:h-[88vh] lg:[--rise:28vh]";
+  "absolute top-[56vh] left-1/2 aspect-[615/1473] h-[75vh] -translate-x-1/2 [--rise:22vh] lg:top-[60vh] lg:h-[85vh] lg:[--rise:26vh]";
 
 // Fades the render's left, right and bottom edges (trees and road) into the sky
 const towerMask =
-  "[mask-image:linear-gradient(to_right,transparent_8%,black_32%,black_80%,transparent_96%),linear-gradient(to_bottom,black_55%,transparent_80%)] [mask-composite:intersect]";
+  "[mask-image:linear-gradient(to_bottom,black_45%,transparent_75%)]";
 
 function Tower() {
   return (
     <Image
-      src="/images/code19-tower.png"
+      src="/images/hero-tower.webp"
       alt=""
       fill
       preload
-      sizes="(min-width: 1024px) 140vh, 125vh"
-      className="object-contain object-bottom"
+      sizes="(min-width: 1024px) 36vh, 32vh"
+      className="object-contain object-top"
     />
   );
 }
 
 // On page load everything starts white; the sky fades in, then the headline letters rise one by
-// one from behind an invisible line, then the line of text and the button, while the towers rise
+// one from behind an invisible line, then the EOI badge, while the towers rise
 // into place. These are the start times (in seconds) of each step.
-const LOAD = { sky: 0, letters: 0.5, line: 1.1, button: 1.3, towers: 0.2 };
+const LOAD = { sky: 0, letters: 0.5, line: 1.1, towers: 0.2 };
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
-const HEADLINE = "A Promise of Progress.";
+const HEADLINE = "Elevate Your Perspective";
 
 function AnimatedHeadline({ animate }: { animate: boolean }) {
   let letterIndex = 0;
   return (
     <h1
-      aria-label={HEADLINE}
-      className="font-display text-[9.6vw] leading-none tracking-[-0.02em] text-night md:text-[7.3vw]"
+      aria-label={`${HEADLINE} Above Neopolis.`}
+      className="font-display text-[7.6vw] leading-none tracking-[-0.02em] text-white md:text-[6vw]"
     >
       {HEADLINE.split(" ").map((word, wordIndex) => (
         // Each word stays on one line; the space after it lets the line wrap between words.
@@ -87,14 +85,16 @@ function AnimatedHeadline({ animate }: { animate: boolean }) {
             {/* An "f" is kept together with the letter after it: the font joins them ("fe"
                 has a special joined shape) and splitting them would break that join */}
             {(word.match(/f.|./g) ?? []).map((letter) => {
-              const delay = LOAD.letters + letterIndex++ * 0.03;
+              // Same delay for every letter: the whole line rises at once (was letter by letter, changed on request)
+              const delay = LOAD.letters;
+              letterIndex++;
               return (
                 <motion.span
                   key={letterIndex}
                   className="inline-block"
                   initial={animate ? { y: "135%" } : false}
                   animate={{ y: "0%" }}
-                  transition={{ duration: 1, delay, ease: EASE_OUT_EXPO }}
+                  transition={{ duration: 1.6, delay, ease: [0.25, 1, 0.5, 1] }}
                 >
                   {letter}
                 </motion.span>
@@ -173,21 +173,28 @@ export default function HeroSkyScene() {
     <section
       ref={sceneRef}
       data-hero-scene
-      aria-label="19 by Globus Developers, two 57-floor towers in Neopolis"
+      aria-label="Two 57-floor towers in Neopolis"
       className={
         animate ? "relative -mb-[100vh] h-[350vh] md:h-[500vh]" : "relative"
       }
     >
       <div className="sticky top-0 h-screen overflow-hidden">
         {/* Sky: blue at the top, soft peach low on the left */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_12%_95%,#f6cfb0_0%,transparent_70%),linear-gradient(to_bottom,#9dbfe2_0%,#c3d8ee_45%,#e9eef4_100%)]" />
+        <Image
+          src="/images/hero-sky.webp"
+          alt=""
+          fill
+          preload
+          sizes="100vw"
+          className="object-cover"
+        />
 
         {/*
           Headline, line and button, centred a little above the middle of the screen.
           It sits behind the tower, so the tower rises in front of it as you scroll.
         */}
         <motion.div
-          className="absolute inset-0 grid place-content-center px-4 pb-[52vw] text-center lg:pb-[11.9vw]"
+          className="absolute inset-0 z-[3] grid place-content-center px-4 pb-[52vw] text-center lg:pb-[11.9vw]"
           style={
             animate
               ? {
@@ -200,31 +207,44 @@ export default function HeroSkyScene() {
           }
         >
           <AnimatedHeadline animate={animate} />
-          <motion.p
-            {...fadeUpOnLoad(animate, LOAD.line)}
-            className="mx-auto mt-[0.4em] max-w-[34em] text-[4.27vw] leading-[1.3] font-medium md:text-[1.67vw]"
-          >
-            <span className="text-night">
-              Ultra-luxury residences in two 57-floor towers in Neopolis,
-            </span>{" "}
-            <span className="text-night/50">
-              acquired by Globus Developers.
-            </span>
-          </motion.p>
+          {/*
+            EOI badge, rebuilt from the client's EOI creative. Every size is in "em", so the
+            whole badge scales from the one font size on the outer box (vw-based).
+          */}
           <motion.div
-            {...fadeUpOnLoad(animate, LOAD.button)}
-            className="mt-8 md:mt-[2.1vw]"
+            {...fadeUpOnLoad(animate, LOAD.line)}
+            className="mx-auto mt-[1.6em] text-[1.55vw] md:mt-[1.8em] md:text-[0.78vw]"
           >
-            <a
-              href="#enquire"
-              className="group inline-flex items-center gap-3 rounded-full bg-night px-6 py-3 font-medium text-sand transition hover:bg-night-deep active:scale-[0.98]"
-            >
-              Book a Site Visit
-              <ArrowRight
-                size={18}
-                className="transition-transform group-hover:translate-x-1"
-              />
-            </a>
+            <div className="inline-flex items-stretch gap-[1.6em] max-md:gap-[1.2em] max-md:pr-[1.8em] max-md:pl-[2em] rounded-tl-[2.4em] rounded-tr-[0.4em] rounded-br-[2.4em] rounded-bl-[0.4em] bg-[linear-gradient(100deg,#052a5e_0%,#06397f_55%,#174b9f_100%)] py-[1.3em] pr-[2.6em] pl-[2.8em] text-left shadow-[0_1em_3em_rgba(5,42,94,0.35)]">
+              <div className="flex flex-col">
+                <p className="flex items-center gap-[0.35em] font-badge text-[#e9d38f]">
+                  <span className="text-[8.6em] leading-[0.8]">EOI</span>
+                  <span className="text-[4.1em] leading-[0.86]">
+                    NOW
+                    <br />
+                    OPEN
+                  </span>
+                </p>
+                <p className="mt-[0.5em] text-[max(1.45em,10px)] leading-none font-medium text-white">
+                  Limited Period Offer
+                </p>
+              </div>
+              <div className="w-px bg-white/45" aria-hidden="true" />
+              <div className="flex flex-col justify-center whitespace-nowrap text-white">
+                <p className="text-[max(1.3em,10px)] leading-none font-semibold tracking-[0.02em]">
+                  EARLYBIRD ADVANTAGE
+                </p>
+                <p className="mt-[0.55em] text-[max(1.2em,10px)] leading-none">
+                  Base Price Starts From
+                </p>
+                <p className="mt-[0.35em] flex items-baseline gap-[0.25em] font-badge leading-none">
+                  <span className="text-[1.5em]">₹</span>
+                  <span className="text-[3.7em]">9,999/sft.</span>
+                  <span className="self-start text-[1.3em]">*</span>
+                </p>
+              </div>
+            </div>
+            <p className="mt-[0.9em] text-[max(1.15em,10px)] text-white/75">*T&amp;C apply</p>
           </motion.div>
         </motion.div>
 
@@ -282,7 +302,7 @@ export default function HeroSkyScene() {
           see-through, so a white fill behind its lower half keeps the base of the towers hidden.
         */}
         <motion.div
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-[120vw] bg-[linear-gradient(to_bottom,transparent_35%,white_60%)] [--smoke-from:52%] md:h-[85vw] lg:h-[32.3vw] lg:[--smoke-from:70%]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-[120vw] bg-[linear-gradient(to_bottom,transparent_35%,var(--color-blush)_60%)] [--smoke-from:52%] md:h-[85vw] lg:h-[32.3vw] lg:[--smoke-from:70%]"
           style={{ y: animate ? smokeY : "var(--smoke-from)" }}
         >
           <Image
@@ -301,11 +321,8 @@ export default function HeroSkyScene() {
             style={{ opacity: outroOpacity, y: outroY }}
             aria-hidden="true"
           >
-            <p className="font-display text-4xl leading-tight text-night sm:text-5xl lg:text-6xl">
-              02 towers. <span className="block sm:inline">57 floors.</span>
-            </p>
-            <p className="mt-3 text-base text-night/80 md:text-lg">
-              Rising over Neopolis.
+            <p className="font-display text-[7.6vw] leading-none tracking-[-0.02em] text-white md:text-[6vw]">
+              Above Neopolis.
             </p>
           </motion.div>
         )}
@@ -313,7 +330,7 @@ export default function HeroSkyScene() {
         {/* Page load: the scene starts white and the sky fades in */}
         {animate && (
           <motion.div
-            className="pointer-events-none absolute inset-0 z-[5] bg-white"
+            className="pointer-events-none absolute inset-0 z-[5] bg-blush"
             initial={{ opacity: 1 }}
             animate={{ opacity: 0 }}
             transition={{ duration: 1.2, delay: LOAD.sky, ease: "easeOut" }}
@@ -332,7 +349,7 @@ export default function HeroSkyScene() {
           className="pointer-events-none absolute inset-x-0 top-0 bottom-[100vh] z-10"
           aria-hidden="true"
         >
-          <div className="absolute inset-x-0 bottom-0 h-[120vw] bg-[linear-gradient(to_bottom,transparent_35%,white_60%)] md:h-[85vw] lg:h-[32.3vw]">
+          <div className="absolute inset-x-0 bottom-0 h-[120vw] bg-[linear-gradient(to_bottom,transparent_35%,var(--color-blush)_60%)] md:h-[85vw] lg:h-[32.3vw]">
             <Image
               src="/images/hero-smoke-bed.webp"
               alt=""

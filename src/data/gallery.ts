@@ -1,5 +1,5 @@
 // Gallery photos. PLACEHOLDER: free Unsplash stock photos (Unsplash License) until the
-// client's 19 renders arrive. Captions are used as alt text and in the full-screen viewer.
+// client's renders arrive. Captions are used as alt text and in the full-screen viewer.
 
 export type GalleryPhoto = {
   src: string;

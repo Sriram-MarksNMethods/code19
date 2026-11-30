@@ -1,4 +1,7 @@
+"use client";
+
 import ScrollLitText from "@/components/ScrollLitText";
+import { openBrochurePopup } from "@/components/BrochureButton";
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
 
@@ -16,21 +19,24 @@ export default function WhyChooseUs() {
           </h2>
           <div className="lg:col-span-10">
             <ScrollLitText
-              text="A promise of progress in Neopolis. 19 rises 57 floors across two towers on 4 acres, acquired by Globus Developers. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+              text="A promise of progress in Neopolis. Two towers rise 57 floors on 4 acres. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
               className="text-xl leading-[1.3] font-medium tracking-tight text-night md:text-3xl lg:text-4xl"
             />
-            <a
-              href="#enquire"
+            {/* Opens the enquiry pop-up (the contact section was removed on request) */}
+            <button
+              type="button"
+              onClick={openBrochurePopup}
+              aria-haspopup="dialog"
               // Filled navy on the mobile layout; an outline that fills on hover from tablets up
               className="mt-10 inline-block border border-night px-6 py-3 text-sm font-medium text-night transition hover:bg-night hover:text-sand active:scale-[0.98] max-md:bg-night max-md:text-sand"
             >
               Book a Site Visit
-            </a>
+            </button>
           </div>
         </div>
 
         {/*
-          PLACEHOLDER photo (free Unsplash stock) until the client's 19 film or render arrives.
+          PLACEHOLDER photo (free Unsplash stock) until the client's film or render arrives.
           Portrait crop on phones, wide from small tablets up.
         */}
         <Reveal className="relative mt-16 aspect-[4/5] overflow-hidden sm:aspect-video md:mt-24">

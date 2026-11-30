@@ -1,17 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useLenis } from "lenis/react";
-import { List, Phone, X } from "@phosphor-icons/react";
-import { PHONE_DISPLAY, PHONE_LINK } from "@/data/contact";
+import { List, X } from "@phosphor-icons/react";
+import { openBrochurePopup } from "@/components/BrochureButton";
 
 const links = [
   { label: "Highlights", href: "#highlights" },
   { label: "Amenities", href: "#amenities" },
   { label: "Gallery", href: "#gallery" },
-  { label: "Floor Plans", href: "#floor-plans" },
   { label: "Location", href: "#location" },
 ];
 
@@ -52,8 +50,11 @@ export default function Header() {
   });
 
   const solid = scrolled || menuOpen;
-  // Over the light sky the header uses dark text; once solid (dark teal) it uses light text
-  const linkColor = solid ? "text-sand/80 hover:text-sand" : "text-night/80 hover:text-night";
+  // Over the blue/pink hero sky the header uses white text (soft shadow so it reads over the
+  // clouds); once solid (dark teal) it uses light sand text
+  const linkColor = solid
+    ? "text-sand/80 hover:text-sand"
+    : "text-white/90 [text-shadow:0_1px_8px_rgb(20_30_80/0.35)] hover:text-white";
 
   return (
     <header
@@ -63,16 +64,8 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex h-18 max-w-page items-center justify-between px-4 sm:px-6 lg:px-8">
-        <a href="#top" aria-label="19 by Globus Developers, back to top" className="shrink-0">
-          {/* Globus logo: the dark version over the light sky, the light version on the dark header */}
-          <Image
-            src={solid ? "/globus-logo-light.svg" : "/globus-logo-dark.svg"}
-            alt="Globus Developers"
-            width={132}
-            height={45}
-            className="h-9 w-auto md:h-10"
-          />
-        </a>
+        {/* Empty slot where the logo was (logo removed on request); keeps the nav in place */}
+        <div className="w-[132px] shrink-0" aria-hidden="true" />
 
         <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
           {links.map((link) => (
@@ -86,21 +79,8 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-6 lg:flex">
-          <a
-            href={PHONE_LINK}
-            className={`flex items-center gap-2 text-sm transition-colors ${linkColor}`}
-          >
-            <Phone size={18} />
-            {PHONE_DISPLAY}
-          </a>
-          <a
-            href="#enquire"
-            className="bg-rose px-5 py-2.5 text-sm font-medium text-night transition hover:bg-sand active:scale-[0.98]"
-          >
-            Enquire now!
-          </a>
-        </div>
+        {/* Empty slot where the phone number was (removed on request); keeps the nav centred */}
+        <div className="hidden w-[132px] shrink-0 lg:block" aria-hidden="true" />
 
         <button
           type="button"
@@ -108,7 +88,7 @@ export default function Header() {
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
-          className={`p-2 lg:hidden ${solid ? "text-sand" : "text-night"}`}
+          className={`p-2 lg:hidden ${solid ? "text-sand" : "text-white"}`}
         >
           {menuOpen ? <X size={26} /> : <List size={26} />}
         </button>
@@ -149,20 +129,18 @@ export default function Header() {
 
             {/* Pinned to the bottom of the screen */}
             <div className="mt-auto grid gap-4">
-              <a
-                href={PHONE_LINK}
-                className="flex items-center justify-center gap-2 py-2 text-sand/80"
-              >
-                <Phone size={18} />
-                {PHONE_DISPLAY}
-              </a>
-              <a
-                href="#enquire"
-                onClick={closeMenu}
+              {/* Opens the enquiry pop-up (the contact section was removed on request) */}
+              <button
+                type="button"
+                onClick={() => {
+                  closeMenu();
+                  openBrochurePopup();
+                }}
+                aria-haspopup="dialog"
                 className="block bg-rose px-5 py-4 text-center font-medium text-night active:scale-[0.98]"
               >
                 Enquire now!
-              </a>
+              </button>
             </div>
           </motion.nav>
         )}
