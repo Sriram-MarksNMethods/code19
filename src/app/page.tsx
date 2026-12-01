@@ -9,6 +9,7 @@ import HighlightsTower from "@/components/sections/HighlightsTower";
 import AmenitiesDayNight from "@/components/sections/AmenitiesDayNight";
 import GalleryMosaic from "@/components/sections/GalleryMosaic";
 import LocationAdvantages from "@/components/sections/LocationAdvantages";
+import LeadFormLightsOn from "@/components/sections/LeadFormLightsOn";
 import FooterTidy from "@/components/sections/FooterTidy";
 import BrochureButton from "@/components/BrochureButton";
 
@@ -27,7 +28,7 @@ export default function Home() {
           {/* FloorPlansUnits removed on request; file kept */}
           <LocationAdvantages />
           {/* InvestmentPinned ("A front-row address to West Hyderabad's growth") removed on request; file kept */}
-          {/* LeadFormLightsOn (contact section) removed on request; file kept. Enquiries go through the pop-up */}
+          <LeadFormLightsOn />
         </div>
       </main>
       <FooterTidy />

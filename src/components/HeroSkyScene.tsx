@@ -29,7 +29,7 @@ import {
 
   Cloud images supplied by the client: hero-cloud.webp (left and right) and hero-smoke-bed.webp (bottom).
 
-  Tower: cut-out from the client's EOI creative (public/images/hero-tower.webp,
+  Tower: generic ChatGPT dummy tower cut-out (public/images/hero-tower-dummy.webp,
   transparent sky). Its bottom fades out (mask) and the rising smoke hides its base.
 */
 
@@ -41,7 +41,7 @@ const easeOut = (p: number) => 1 - Math.pow(1 - p, 1.7);
 // width to centre the tower on screen. It starts with the tower's top a little above 60% of
 // the screen height; "--rise" is how far it rises while you scroll.
 const towerPlacement =
-  "absolute top-[56vh] left-1/2 aspect-[615/1473] h-[75vh] -translate-x-1/2 [--rise:22vh] lg:top-[60vh] lg:h-[85vh] lg:[--rise:26vh]";
+  "absolute top-[56vh] left-1/2 aspect-[571/1969] h-[75vh] -translate-x-1/2 [--rise:22vh] lg:top-[60vh] lg:h-[85vh] lg:[--rise:26vh]";
 
 // Fades the render's left, right and bottom edges (trees and road) into the sky
 const towerMask =
@@ -50,7 +50,7 @@ const towerMask =
 function Tower() {
   return (
     <Image
-      src="/images/hero-tower.webp"
+      src="/images/hero-tower-dummy.webp"
       alt=""
       fill
       preload

@@ -67,9 +67,9 @@ export default function LeadFormLightsOn() {
           className="absolute inset-0"
           style={reduceMotion ? undefined : { filter }}
         >
-          {/* PLACEHOLDER: free Unsplash stock photo of residential buildings lit at night */}
+          {/* PLACEHOLDER: ChatGPT-generated stand-in, night view from a high-floor balcony */}
           <Image
-            src="/images/stock/tower-night.webp"
+            src="/images/gen/contact-night.webp"
             alt=""
             fill
             sizes="100vw"

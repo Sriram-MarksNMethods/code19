@@ -48,14 +48,14 @@ const TOP = 14;
 const factTop = (index: number) =>
   BOTTOM - (index * (BOTTOM - TOP)) / (facts.length - 1);
 
-// The tower (transparent background, the same cut-out as the hero, from the client's EOI
-// creative). It fills the box height, centred; its bottom fades into the page.
+// The tower (transparent background, the same generic dummy cut-out as the hero, not the client's
+// render). It fills the box height, centred; its bottom fades into the page.
 // "cropped" is kept so the desktop and phone boxes can still be told apart if needed.
 function Towers({ cropped = false }: { cropped?: boolean }) {
   return (
     <div className="absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_bottom,black_80%,transparent)]">
       <Image
-        src="/images/hero-tower.webp"
+        src="/images/hero-tower-dummy.webp"
         alt="The tower, 57 floors"
         fill
         sizes={cropped ? "30vw" : "60vw"}
@@ -126,7 +126,7 @@ export default function HighlightsTower() {
             The tower box is tall and narrow (the tower only, see Towers); its height is capped by the
             screen height so it fits. The facts are positioned against its edges.
           */}
-          <div className="relative hidden aspect-[615/1473] h-[min(80vh,52rem)] lg:block">
+          <div className="relative hidden aspect-[571/1969] h-[min(80vh,52rem)] lg:block">
             <Towers cropped />
             {band}
 

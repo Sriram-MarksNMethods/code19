@@ -36,13 +36,13 @@ export default function WhyChooseUs() {
         </div>
 
         {/*
-          PLACEHOLDER photo (free Unsplash stock) until the client's film or render arrives.
+          PLACEHOLDER photo (ChatGPT-generated stand-in) until the client's film or render arrives.
           Portrait crop on phones, wide from small tablets up.
         */}
         <Reveal className="relative mt-16 aspect-[4/5] overflow-hidden sm:aspect-video md:mt-24">
           <Image
-            src="/images/stock/city-aerial-dusk.webp"
-            alt="City towers at dusk"
+            src="/images/gen/why-terrace-high.webp"
+            alt="Sky terrace at dusk overlooking West Hyderabad"
             fill
             sizes="(min-width: 1440px) 1376px, 100vw"
             className="object-cover"
